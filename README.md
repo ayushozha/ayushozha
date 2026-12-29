@@ -15,7 +15,12 @@
 
 I’m a product builder who writes the code, too. I turn ideas into AI tools, developer software, and research experiments you can explore below.
 
-<a href="https://ayushozha.github.io/ayushozha/"><img src="./docs/contributions.svg" width="100%" alt="My GitHub contributions in 3D, updated daily. Open the interactive chart to explore individual days." /></a>
+<a href="https://ayushozha.github.io/ayushozha/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./docs/still.svg">
+    <img src="./docs/contributions.svg" width="100%" alt="My rotating 3D contribution chart, updated daily. Open the interactive chart to explore individual days." />
+  </picture>
+</a>
 
 [Explore in 3D ↗](https://ayushozha.github.io/ayushozha/) · Rotate the chart or inspect a day. Streaks cover the dates shown.
 

@@ -1,13 +1,16 @@
 const fmt = n => n.toLocaleString('en-US')
-const label = day => new Date(day).toLocaleDateString('en-US', {
+const dateFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'
 })
+const label = day => dateFormat.format(new Date(day))
 
-export function chart(days, angle = .48, log = true, flat = false) {
+export function chart(days, angle = .48, log = true, flat = false, collect) {
   const total = days.reduce((sum, [,n]) => sum+n, 0)
   const peak = days.reduce((best,d) => d[1]>best[1] ? d : best)
   let longest = 0, streak = 0
-  for (const [,n] of days) {
+  // The public calendar can roll over before the contributor's local midnight.
+  const activeWindow = days.at(-1)[1] ? days : days.slice(0,-1)
+  for (const [,n] of activeWindow) {
     streak = n ? streak+1 : 0
     longest = Math.max(longest,streak)
   }
@@ -31,20 +34,25 @@ export function chart(days, angle = .48, log = true, flat = false) {
     const h = flat ? 0 : 5+121*t
     const [top,left,right] = colors[!n?0:n<10?1:n<40?2:n<100?3:4]
     const corners = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>project(u*.48,v*.48))
-    const polygon = (points,color) => '<polygon fill="'+color+'" points="'+
-      points.map(([a,b])=>(500+x+a).toFixed(1)+','+((flat?260:333)+y+b).toFixed(1)).join(' ')+'"/>'
+    const polygon = (points,color) => {
+      const coords = points.map(([a,b])=>(500+x+a).toFixed(1)+','+((flat?260:333)+y+b).toFixed(1)).join(' ')
+      if (collect) collect(i,color,coords)
+      return '<polygon fill="'+color+'" points="'+coords+'"/>'
+    }
     const roof = corners.map(([a,b])=>[a,b-h])
     let body = ''
     if (!flat) corners.forEach((p,k)=>{
       const next=(k+1)%4, q=corners[next]
       if (p[0]>q[0]) body+=polygon([p,q,roof[next],roof[k]], k%2?right:left)
     })
-    return {y, svg:'<g data-index="'+i+'"><title>'+label(day)+' · '+fmt(n)+'</title>'+body+polygon(roof,top)+'</g>'}
+    // A fixed back-to-front order within each quadrant also works between keyframes.
+    const order = Math.floor(j/7)*Math.sign(s) + j%7*Math.sign(c)
+    return {y:order, svg:'<g data-index="'+i+'"><title>'+label(day)+' · '+fmt(n)+'</title>'+body+polygon(roof,top)+'</g>'}
   }).sort((a,b)=>a.y-b.y)
   const text = (x,y,size,value,color='#f0f6fc',weight=400,anchor='start') =>
     '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+value+'</text>'
   const stats = [['This week',fmt(week)],['Best day',fmt(peak[1])+' · '+label(peak[0]).split(',')[0]],
-    ['Longest streak',longest+' days'],['Current streak',streak+' days']]
+    ['Longest streak',longest+(longest===1?' day':' days')],['Current streak',streak+(streak===1?' day':' days')]]
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Arial, sans-serif">'+
     '<rect x="1" y="1" width="998" height="578" rx="16" fill="#161b22" stroke="#39414c" stroke-width="2"/>'+
     '<rect x="32" y="33" width="16" height="16" rx="4" fill="#80db70"/>'+
