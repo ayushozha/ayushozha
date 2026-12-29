@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayush Ojha · Contributions in 3D</title>
+<style>
+body{margin:6vh auto;padding:0 4%;max-width:1050px;background:#0d1117;color:#f0f6fc;font:16px system-ui}
+a{color:#80db70;text-decoration:none}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between;margin:22px 0}
+h1{font-size:clamp(22px,4vw,32px);margin:0}
+button,label{background:#212830;border:1px solid #424b55;border-radius:8px;padding:9px;color:inherit;font:inherit;cursor:pointer}
+input{accent-color:#80db70}
+#plot{touch-action:pan-y;cursor:grab}
+#plot:active{cursor:grabbing}
+g:hover polygon{stroke:white;stroke-width:1}
+p{color:#adb7c3}
+output{color:#80db70;font-weight:600}
+</style>
+<a href="https://github.com/ayushozha">← @ayushozha</a>
+<header><h1>Contributions in 3D</h1>
+<nav><label><input type="checkbox" id="scale" checked> Log scale</label>
+<label><input type="checkbox" id="flat"> Flatten</label>
+<button id="reset">Reset</button></nav></header>
+<div id="plot" tabindex="0" aria-label="Contribution chart. Use arrow keys to rotate."><img src="contributions.svg" width="100%" alt="Contribution chart"></div>
+<p><output aria-live="polite">Drag to rotate · Hover or tap a day for details</output></p>
+<p>Each column represents one day. Weeks run from left to right in the initial view. Streaks count consecutive active days within the displayed period.</p>
+<script type="module">
+import {chart} from './chart.mjs'
+const days = await (await fetch('days.json')).json()
+const plot = document.querySelector('#plot'), scale = document.querySelector('#scale')
+const flat = document.querySelector('#flat'), out = document.querySelector('output')
+const hint = out.textContent
+let angle = .48, drag
+function draw(){
+  plot.innerHTML = chart(days,angle,scale.checked,flat.checked)
+  scale.disabled = flat.checked
+  out.textContent = flat.checked ? 'Hover or tap a day for details' : hint
+}
+scale.onchange = flat.onchange = draw
+document.querySelector('#reset').onclick = ()=>{
+  angle=.48
+  scale.checked=true
+  flat.checked=false
+  draw()
+}
+function inspect(e){
+  const cell=e.target.closest('g')
+  if(cell) out.textContent=cell.querySelector('title').textContent+' contributions'
+}
+plot.onpointerdown=e=>{
+  inspect(e)
+  if(flat.checked) return
+  drag={x:e.clientX,angle}
+  plot.setPointerCapture(e.pointerId)
+}
+plot.onpointermove=e=>{
+  if(!drag) return inspect(e)
+  angle=drag.angle+(e.clientX-drag.x)*5/plot.clientWidth
+  draw()
+}
+plot.onlostpointercapture=()=>{drag=null}
+plot.onkeydown=e=>{
+  if(!flat.checked && ['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault()
+    angle+=e.key==='ArrowLeft'?-.1:.1
+    draw()
+  }
+}
+draw()
+</script>
+</html>
