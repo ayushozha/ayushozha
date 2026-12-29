@@ -16,7 +16,7 @@ jobs:
       - run: |
           python3 fetch_days.py
           node render.mjs
-          git add docs/days.json docs/contributions.svg
+          git add docs/days.json docs/contributions.svg docs/still.svg
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
