@@ -15,6 +15,16 @@
 
 I’m a product builder who writes the code, too. I turn ideas into AI tools, developer software, and research experiments you can explore below.
 
+## Featured projects
+
+- **[Adobe Premiere Pro MCP](https://github.com/ayushozha/AdobePremiereProMCP)** — Connect an AI assistant to Premiere Pro to help edit video.
+- **[Unified](https://github.com/ayushozha/unified)** — A high-performance WebAssembly runtime for parallel AI simulations and reinforcement learning. *Work in progress.*
+- **[Pulse Analytics](https://github.com/ayushozha/analytics-service)** — Track website and product events with a self-hosted Rust service and TypeScript SDK.
+
+**Also building** [Markdown Viewer](https://github.com/ayushozha/markdown-viewer) for previewing equations and diagrams in VS Code.
+
+If a project helps you, **☆ Star** its repository on GitHub.
+
 <a href="https://ayushozha.github.io/ayushozha/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./docs/still.svg">
