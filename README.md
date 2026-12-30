@@ -17,7 +17,7 @@ I build AI tools and developer software, and I ship fixes upstream to the projec
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/proof-mobile.svg">
-  <img src="./assets/proof.svg" width="100%" alt="159 GitHub stars Premiere Pro MCP. 21 merged pull requests in TensorFlow. 6 major projects merged upstream. 10.5k contributions in the last 12 months." />
+  <img src="./assets/proof.svg" width="100%" alt="159 GitHub stars Premiere Pro MCP. 21 merged pull requests in TensorFlow. 6 major projects merged upstream. 10.7k contributions in the last 12 months." />
 </picture>
 
 ## Featured build
