@@ -11,4 +11,4 @@ The contribution tiles use official brand artwork on a neutral white canvas. Eac
 
 The marks belong to their respective owners. These links document open-source contributions; they do not imply employment or endorsement.
 
-The header and six project illustrations are original vector artwork for this profile. They illustrate project concepts and are not application screenshots.
+The cover, the stat strip and the seven project illustrations are original vector artwork for this profile, drawn by `art.mjs`. They illustrate project concepts and are not application screenshots.
