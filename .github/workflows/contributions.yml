@@ -13,14 +13,17 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           python3 fetch_days.py
+          node stats.mjs
           node render.mjs
-          git add docs/days.json docs/contributions.svg docs/still.svg
+          git add README.md assets/stats.json assets/proof.svg assets/proof-mobile.svg docs/days.json docs/contributions.svg docs/still.svg
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh public contribution chart'
+            git commit -m 'Refresh contribution chart and profile numbers'
             git push
           fi
       - uses: actions/upload-pages-artifact@v3
