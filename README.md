@@ -17,7 +17,7 @@ I build AI tools and developer software, and I ship fixes upstream to the projec
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/proof-mobile.svg">
-  <img src="./assets/proof.svg" width="100%" alt="159 GitHub stars Premiere Pro MCP. 21 merged pull requests in TensorFlow. 6 major projects merged upstream. 11.1k contributions in the last 12 months." />
+  <img src="./assets/proof.svg" width="100%" alt="160 GitHub stars Premiere Pro MCP. 21 merged pull requests in TensorFlow. 6 major projects merged upstream. 11.2k contributions in the last 12 months." />
 </picture>
 
 ## Featured build
@@ -28,7 +28,7 @@ I build AI tools and developer software, and I ship fixes upstream to the projec
 
 An open-source bridge between AI assistants and Adobe Premiere Pro, for supported editing workflows.
 
-<p><code>Go</code> <code>Rust</code> <code>Python</code> <code>TypeScript</code> <code><!--n:stars-->159<!--/n--> stars</code> <code><!--n:forks-->32<!--/n--> forks</code></p>
+<p><code>Go</code> <code>Rust</code> <code>Python</code> <code>TypeScript</code> <code><!--n:stars-->160<!--/n--> stars</code> <code><!--n:forks-->32<!--/n--> forks</code></p>
 
 [Source](https://github.com/ayushozha/AdobePremiereProMCP) &nbsp; / &nbsp; [Setup & supported workflows](https://github.com/ayushozha/AdobePremiereProMCP#readme)
 
